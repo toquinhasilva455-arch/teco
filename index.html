@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <title>TecMaster — Crônicas do Véu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="TecMaster início"><span class="brand-mark">T</span><span>TE<span class="accent">C</span>MASTER<small>CRÔNICAS DO VÉU</small></span></a>
+    <div class="top-meta"><span class="online-dot"></span> MUNDO: ETERNO <span class="separator">•</span> <span id="clock">--:--</span></div>
+    <button class="icon-button" id="saveBtn" title="Salvar progresso">SALVAR</button>
+  </header>
+  <main class="layout">
+    <aside class="sidebar panel">
+      <div class="profile"><div class="avatar" id="avatar">A</div><div><div class="eyebrow">AVENTUREIRO</div><h2 id="playerName">Aventureiro</h2><div class="level-line">NÍVEL <b id="level">1</b> <span id="className">VANGUARDA</span></div></div></div>
+      <div class="xp-wrap"><div class="bar-label"><span>EXPERIÊNCIA</span><span id="xpText">0 / 100</span></div><div class="bar xp"><i id="xpBar"></i></div></div>
+      <div class="vitals"><div><div class="bar-label"><span>❤ VIDA</span><span id="hpText">100 / 100</span></div><div class="bar hp"><i id="hpBar"></i></div></div><div><div class="bar-label"><span>✦ FOCO</span><span id="mpText">40 / 40</span></div><div class="bar mp"><i id="mpBar"></i></div></div></div>
+      <div class="coin-box"><span>✧</span><div><small>CRISTAIS</small><b id="gold">50</b></div></div>
+      <div class="side-nav"><button class="nav-btn active" data-tab="world">◈ <span>Mundo</span></button><button class="nav-btn" data-tab="character">♙ <span>Personagem</span></button><button class="nav-btn" data-tab="inventory">▤ <span>Inventário</span></button><button class="nav-btn" data-tab="quests">✧ <span>Missões</span><i id="questDot"></i></button><button class="nav-btn" data-tab="guild">⚑ <span>Companhia</span></button></div>
+      <div class="side-bottom"><div class="save-status" id="saveStatus">Progresso salvo neste dispositivo</div><button id="resetBtn" class="text-button">Reiniciar aventura</button></div>
+    </aside>
+    <section class="main-area">
+      <div class="view active" id="view-world">
+        <section class="hero panel" id="hero">
+          <div class="hero-bg"></div><div class="hero-copy"><div class="eyebrow" id="floorEyebrow">ARQUIPÉLAGO SUSPENSO · PISO 01</div><h1 id="zoneTitle">Campos de Auróra</h1><p id="zoneDesc">Ruínas antigas emergem entre pradarias douradas. O primeiro passo para desvendar o Véu começa aqui.</p><div class="hero-actions"><button class="primary-btn" id="exploreBtn">EXPLORAR ÁREA <span>→</span></button><span class="zone-status" id="zoneStatus">ZONA SEGURA</span></div></div><div class="floor-stamp"><span>PISO</span><b id="floorNum">01</b><small>DE 03</small></div>
+        </section>
+        <div class="world-grid"><section class="panel activity-panel"><div class="section-head"><div><div class="eyebrow">JORNADA ATUAL</div><h2 id="activityTitle">Um mundo por descobrir</h2></div><span class="live-tag"><i></i> AO VIVO</span></div><div class="activity-content" id="activityContent"><div class="landscape-icon">⌁</div><div><h3>As trilhas aguardam</h3><p>Explore os arredores para encontrar criaturas, recursos e pistas sobre o próximo portal.</p></div></div><div class="combat" id="combat" hidden></div><div class="action-row" id="actionRow"><button class="secondary-btn" id="restBtn">DESCANSAR <small>GRÁTIS NA ZONA SEGURA</small></button><button class="secondary-btn" id="shopBtn">MERCADOR <small>ITENS E EQUIPAMENTO</small></button></div></section>
+        <section class="panel map-panel"><div class="section-head"><div><div class="eyebrow">MAPA DO VÉU</div><h2>Territórios</h2></div><span class="map-coord">01 — 03</span></div><div class="map-art"><div class="map-route"></div><button class="map-node current" data-floor="0"><span>✧</span><small>AURÓRA</small></button><button class="map-node locked" data-floor="1"><span>⌁</span><small>BRUMAFERRO</small></button><button class="map-node locked" data-floor="2"><span>◇</span><small>ALTOS DO VÉU</small></button></div><div class="map-legend"><span><i class="legend-current"></i> Sua região</span><span><i class="legend-locked"></i> Bloqueado</span></div></section></div>
+        <section class="panel log-panel"><div class="section-head"><div><div class="eyebrow">REGISTRO DE CAMPO</div><h2>Últimos acontecimentos</h2></div></div><div id="log" class="log-list"></div></section>
+      </div>
+      <div class="view" id="view-character"><section class="panel page-panel"><div class="eyebrow">PERFIL DO AVENTUREIRO</div><h1>Personagem</h1><div class="character-card" id="characterCard"></div><div class="section-head"><div><div class="eyebrow">ATRIBUTOS</div><h2>Estado atual</h2></div></div><div class="stats-grid" id="statsGrid"></div><div class="section-head"><div><div class="eyebrow">EQUIPAMENTO</div><h2>Itens equipados</h2></div></div><div id="equipment" class="equipment-grid"></div></section></div>
+      <div class="view" id="view-inventory"><section class="panel page-panel"><div class="eyebrow">SEUS RECURSOS</div><h1>Inventário</h1><p class="muted">Use consumíveis ou equipe itens para se preparar para a próxima jornada.</p><div id="inventoryGrid" class="inventory-grid"></div></section></div>
+      <div class="view" id="view-quests"><section class="panel page-panel"><div class="eyebrow">OBJETIVOS E DESCOBERTAS</div><h1>Missões</h1><p class="muted">Ajude os habitantes e descubra como atravessar o Véu.</p><div id="questList" class="quest-list"></div></section></div>
+      <div class="view" id="view-guild"><section class="panel page-panel"><div class="eyebrow">LAÇOS DE AVENTURA</div><h1>Companhia</h1><div class="guild-banner"><div class="guild-emblem">⚑</div><div><h2 id="guildTitle">Errante solitário</h2><p id="guildText">Uma companhia pode transformar uma trilha perigosa em uma história compartilhada.</p></div></div><div id="guildContent"></div></section></div>
+    </section>
+    <aside class="rightbar"><section class="panel daily-panel"><div class="eyebrow">ROTEIRO DO DIA</div><h2>Pequenos passos</h2><div id="dailyContent"></div></section><section class="panel tip-panel"><div class="tip-icon">✦</div><div class="eyebrow">DICA DO VÉU</div><p id="tipText">Golpes especiais causam mais dano, mas consomem foco. Alterne ataques para manter sua energia.</p></section><div class="version">TECOMASTER <span>·</span> PROTÓTIPO 0.1</div></aside>
+  </main>
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal panel" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose" aria-label="Fechar">×</button><div id="modalContent"></div></section></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="game.js"></script>
+</body>
+</html>
